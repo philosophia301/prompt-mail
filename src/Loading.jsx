@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export default function Loading() {
+export default function Loading({ setCurrentPage }) {
   const [dots, setDots] = useState("");
   const [isIncreasing, setIsIncreasing] = useState(true);
 
@@ -27,6 +27,14 @@ export default function Loading() {
 
     return () => clearInterval(interval);
   }, [isIncreasing]);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setCurrentPage("result");
+    }, 4000);
+
+    return () => clearTimeout(timeout);
+  }, []);
 
   return (
     <div className="flex flex-1 items-center justify-center">
